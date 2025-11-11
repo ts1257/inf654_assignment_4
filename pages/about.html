@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About – Finance Tracker</title>
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/materialize.min.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body>
+    <!-- Top Nav: Home | About | Contact -->
+    <nav class="z-depth-0">
+      <div class="nav-wrapper container">
+        <a href="/index.html" class="brand-logo">Finance Tracker</a>
+        <a
+          href="#"
+          data-target="mobile-menu"
+          class="sidenav-trigger right hide-on-med-and-up"
+        >
+          <i class="material-icons">menu</i>
+        </a>
+        <ul class="right hide-on-small-only">
+          <li><a href="/index.html">Home</a></li>
+          <li class="active"><a href="/pages/about.html">About</a></li>
+          <li><a href="/pages/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <ul class="sidenav" id="mobile-menu">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/about.html">About</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-spacer"></div>
+
+    <div class="container section">
+      <div class="card z-depth-0">
+        <div class="card-content">
+          <span class="card-title">About</span>
+          <p>
+            Finance Tracker is a class prototype PWA built with Materialize. It
+            works offline via a Service Worker and stores data locally
+            (localStorage).
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <ul class="collapsible popout">
+        <li>
+          <div class="collapsible-header">
+            <i class="material-icons">offline_bolt</i>Does it work offline?
+          </div>
+          <div class="collapsible-body">
+            <span
+              >Yes. The app shell is cached by a Service Worker; data is stored
+              in your browser (localStorage).</span
+            >
+          </div>
+        </li>
+        <li>
+          <div class="collapsible-header">
+            <i class="material-icons">security</i>Where is my data?
+          </div>
+          <div class="collapsible-body">
+            <span>Only on your device. Clearing site data will erase it.</span>
+          </div>
+        </li>
+        <li>
+          <div class="collapsible-header">
+            <i class="material-icons">get_app</i>Do I need to install?
+          </div>
+          <div class="collapsible-body">
+            <span
+              >No. You can still “Add to Home Screen” if your browser supports
+              it.</span
+            >
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <script src="../js/materialize.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        M.Sidenav.init(document.querySelectorAll(".sidenav"));
+        M.Collapsible.init(document.querySelectorAll(".collapsible"));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="A comprehensive personal finance management application to track income and expenses with offline support"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Finance Tracker" />
+    <meta name="msapplication-TileColor" content="#000000" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/icon-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/icon-192x192.png"
+    />
+
+    <title>Finance Tracker</title>
+
+    <!-- Material Icons + Materialize -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/materialize.min.css" />
+    <!-- Our theme overrides -->
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <!-- Nav -->
+    <nav class="z-depth-0">
+      <div class="nav-wrapper container">
+        <a href="/index.html" class="brand-logo">Finance Tracker</a>
+        <a
+          href="#"
+          data-target="mobile-menu"
+          class="sidenav-trigger right hide-on-large-only"
+        >
+          <i class="material-icons">menu</i>
+        </a>
+        <ul class="right hide-on-med-and-down">
+          <li><a href="/pages/about.html">About</a></li>
+          <li><a href="/pages/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <ul class="sidenav" id="mobile-menu">
+      <li><a href="/pages/about.html">About</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-spacer"></div>
+
+    <!-- Summary -->
+    <section class="sticky-summary">
+      <div class="container">
+        <div class="card z-depth-0">
+          <div class="card-content">
+            <span class="card-title">Overview</span>
+            <div class="row" style="margin-bottom: 0">
+              <div class="col s12 m4">
+                <div class="chip balance-chip">
+                  Balance: <span id="sum-balance">$0.00</span>
+                </div>
+              </div>
+              <div class="col s6 m4">
+                <div class="chip summary-chip">
+                  Income: <span id="sum-income" class="amount">$0.00</span>
+                </div>
+              </div>
+              <div class="col s6 m4">
+                <div class="chip summary-chip">
+                  Expense: <span id="sum-expense" class="amount">$0.00</span>
+                </div>
+              </div>
+            </div>
+            <!-- Filter and Search Controls -->
+            <div class="row" style="margin-top: 16px">
+              <div class="col s12 m4">
+                <div class="input-field">
+                  <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search transactions..."
+                  />
+                  <label for="search-input">Search</label>
+                </div>
+              </div>
+              <div class="col s12 m2">
+                <div class="input-field">
+                  <select id="filter-type">
+                    <option value="">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                  </select>
+                  <label>Type</label>
+                </div>
+              </div>
+              <div class="col s12 m3">
+                <div class="input-field">
+                  <select id="filter-category">
+                    <option value="">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <label>Category</label>
+                </div>
+              </div>
+              <div class="col s12 m3">
+                <div class="input-field center">
+                  <button
+                    id="clear-filters"
+                    class="btn-flat waves-effect"
+                    style="margin-top: 8px"
+                  >
+                    <i class="material-icons left">clear</i>Clear Filters
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main -->
+    <main>
+      <div class="container">
+        <div id="tx-list"></div>
+
+        <div
+          id="empty"
+          class="card-panel center transparent"
+          style="display: none"
+        >
+          <i class="material-icons large">account_balance_wallet</i>
+          <p>No transactions yet. Click the + button to add one.</p>
+        </div>
+      </div>
+
+      <!-- FAB -->
+      <a
+        href="#"
+        class="btn-floating btn-large black sidenav-trigger tooltipped"
+        data-target="side-form"
+        data-position="left"
+        data-tooltip="Add Transaction"
+        style="position: fixed; right: 24px; bottom: 24px"
+        id="fab-add"
+      >
+        <i class="material-icons">add</i>
+      </a>
+
+      <!-- Side Form (Add/Edit) -->
+      <div class="sidenav side-form" id="side-form">
+        <form class="add-transaction container section" autocomplete="off">
+          <h5 class="center" id="form-title">Add Transaction</h5>
+
+          <input type="hidden" id="tx-id" />
+
+          <div class="input-field">
+            <input id="tx-date" type="date" />
+            <label for="tx-date" class="active">Date</label>
+          </div>
+
+          <div class="input-field">
+            <input id="tx-desc" type="text" maxlength="80" required />
+            <label for="tx-desc">Description</label>
+          </div>
+
+          <div class="input-field">
+            <input id="tx-amount" type="number" step="0.01" required />
+            <label for="tx-amount">Amount (USD)</label>
+          </div>
+
+          <div class="input-field">
+            <select id="tx-type" required>
+              <option value="expense" selected>Expense</option>
+              <option value="income">Income</option>
+            </select>
+            <label>Type</label>
+          </div>
+
+          <div class="input-field">
+            <select id="tx-category" required>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Bills">Bills</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Salary">Salary</option>
+              <option value="Other" selected>Other</option>
+            </select>
+            <label>Category</label>
+          </div>
+
+          <div class="input-field center">
+            <button type="submit" id="submit-btn" class="btn-small black">
+              <i class="material-icons left">save</i
+              ><span id="submit-label">Save</span>
+            </button>
+            <button
+              type="button"
+              id="cancel-edit"
+              class="btn-flat"
+              style="display: none"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <script src="js/materialize.min.js"></script>
+    <!-- Firebase SDKs  -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase setup -->
+    <script src="js/firebaseConfig.js"></script>
+    <!-- Data layer (Firebase + IndexedDB) -->
+    <script src="js/dataStore.js"></script>
+    <script src="js/ui.js"></script>
+  </body>
+</html>

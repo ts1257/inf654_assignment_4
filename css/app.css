@@ -1,0 +1,92 @@
+:root {
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: #444;
+  --chip: #111;
+  --chip-fg: #fff;
+  --line: #e5e5e5;
+  --nav: #000;
+  --nav-fg: #fff;
+}
+
+/* Global */
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+.card,
+.card-panel {
+  border: 1px solid var(--line);
+}
+
+/* Navbar (all pages) */
+nav {
+  background: var(--nav) !important;
+}
+nav .brand-logo,
+nav a {
+  color: var(--nav-fg) !important;
+}
+.sidenav-trigger i {
+  color: var(--nav-fg);
+}
+
+/* Index summary + layout */
+.balance-chip {
+  font-weight: 600;
+  background: var(--chip);
+  color: var(--chip-fg);
+}
+.summary-chip {
+  background: #f5f5f5;
+  color: #111;
+}
+.sticky-summary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.nav-spacer {
+  height: 8px;
+}
+
+/* Side form */
+.side-form {
+  width: 360px;
+}
+
+/* Transaction list */
+.tx-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tx-icon i {
+  font-size: 24px;
+  color: #111;
+}
+.tx-meta {
+  color: var(--muted);
+}
+.amount {
+  font-weight: 600;
+}
+.actions .btn-flat {
+  min-width: 40px;
+}
+
+/* FAB */
+.btn-floating.black {
+  background: #000 !important;
+}
+
+/* Utility */
+.transparent {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
